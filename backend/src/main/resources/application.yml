@@ -1,0 +1,23 @@
+server:
+  port: 8080
+spring:
+  application:
+    name: rh-conges
+  datasource:
+    url: jdbc:h2:mem:amenrh;DB_CLOSE_DELAY=-1
+    username: sa
+    password:
+  jpa:
+    hibernate:
+      ddl-auto: update
+    open-in-view: false
+  h2:
+    console:
+      enabled: true
+app:
+  jwt:
+    secret: ${JWT_SECRET:amenbank-rh-secret-key-change-me-in-production-0123456789}
+    expiration-ms: 86400000
+  cors:
+    allowed-origins: ${CORS_ORIGINS:http://localhost:4200}
+  seed-demo-data: true
