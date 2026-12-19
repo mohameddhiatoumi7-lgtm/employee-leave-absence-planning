@@ -93,8 +93,3 @@ cd backend && mvn test      # tests d'intégration : inscription, connexion, dro
 cd frontend && npx ng build # vérification de compilation
 ```
 
-## Limites connues
-
-- Base de données en mémoire : pas de persistance entre deux redémarrages.
-- Pas d'envoi d'emails ni de réinitialisation de mot de passe.
-- Une seule instance, pas de gestion multi-agences au-delà du champ département.
