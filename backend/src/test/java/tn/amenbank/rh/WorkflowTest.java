@@ -24,14 +24,14 @@ class WorkflowTest {
 
     String login(String email) throws Exception {
         MvcResult r = mvc.perform(post("/api/auth/login").contentType(MediaType.APPLICATION_JSON)
-                .content("{\"email\":\"" + email + "\",\"motDePasse\":\"Amen@2025\"}")).andExpect(status().isOk()).andReturn();
+                .content("{\"email\":\"" + email + "\",\"motDePasse\":\"amenbank\"}")).andExpect(status().isOk()).andReturn();
         return "Bearer " + om.readTree(r.getResponse().getContentAsString()).get("token").asText();
     }
 
     @Test
     void loginInvalideRetourne401() throws Exception {
         mvc.perform(post("/api/auth/login").contentType(MediaType.APPLICATION_JSON)
-                .content("{\"email\":\"rh@amenbank.tn\",\"motDePasse\":\"faux\"}")).andExpect(status().isUnauthorized());
+                .content("{\"email\":\"rh@demo.test\",\"motDePasse\":\"faux\"}")).andExpect(status().isUnauthorized());
     }
 
     @Test
@@ -41,14 +41,14 @@ class WorkflowTest {
 
     @Test
     void employeNePeutPasListerLesEmployes() throws Exception {
-        mvc.perform(get("/api/employes").header("Authorization", login("mohamed.jlassi@amenbank.tn")))
+        mvc.perform(get("/api/employes").header("Authorization", login("mohamed.jlassi@demo.test")))
                 .andExpect(status().isForbidden());
     }
 
     @Test
     void cycleCompletDemandeEtApprobation() throws Exception {
-        String emp = login("yassine.khelifi@amenbank.tn");
-        String mgr = login("manager.agence@amenbank.tn");
+        String emp = login("yassine.khelifi@demo.test");
+        String mgr = login("manager.agence@demo.test");
         LocalDate lundi = LocalDate.now().plusMonths(6).with(TemporalAdjusters.nextOrSame(DayOfWeek.MONDAY));
         String body = "{\"type\":\"ANNUEL\",\"dateDebut\":\"" + lundi + "\",\"dateFin\":\"" + lundi.plusDays(4) + "\",\"motif\":\"test\"}";
 
@@ -65,7 +65,7 @@ class WorkflowTest {
         // l'employé ne peut pas approuver
         mvc.perform(put("/api/conges/" + id + "/approuver").header("Authorization", emp)).andExpect(status().isForbidden());
         // un manager d'une autre équipe ne peut pas approuver
-        mvc.perform(put("/api/conges/" + id + "/approuver").header("Authorization", login("manager.dsi@amenbank.tn")))
+        mvc.perform(put("/api/conges/" + id + "/approuver").header("Authorization", login("manager.dsi@demo.test")))
                 .andExpect(status().isBadRequest());
         // son manager approuve
         mvc.perform(put("/api/conges/" + id + "/approuver").header("Authorization", mgr))
@@ -80,7 +80,7 @@ class WorkflowTest {
 
     @Test
     void soldeInsuffisantRefuse() throws Exception {
-        String emp = login("ines.benammar@amenbank.tn"); // solde 18
+        String emp = login("ines.benammar@demo.test"); // solde 18
         LocalDate d = LocalDate.now().plusMonths(8).with(TemporalAdjusters.nextOrSame(DayOfWeek.MONDAY));
         mvc.perform(post("/api/conges").header("Authorization", emp).contentType(MediaType.APPLICATION_JSON)
                 .content("{\"type\":\"ANNUEL\",\"dateDebut\":\"" + d + "\",\"dateFin\":\"" + d.plusDays(40) + "\"}"))
@@ -89,18 +89,18 @@ class WorkflowTest {
 
     @Test
     void rhCreeUnEmployeEtDashboard() throws Exception {
-        String rh = login("rh@amenbank.tn");
+        String rh = login("rh@demo.test");
         mvc.perform(post("/api/employes").header("Authorization", rh).contentType(MediaType.APPLICATION_JSON)
-                .content("{\"matricule\":\"E900\",\"nom\":\"Test\",\"prenom\":\"Nouveau\",\"email\":\"nouveau@amenbank.tn\","
+                .content("{\"matricule\":\"E900\",\"nom\":\"Test\",\"prenom\":\"Nouveau\",\"email\":\"nouveau@demo.test\","
                         + "\"motDePasse\":\"secret123\",\"role\":\"EMPLOYE\",\"departement\":\"Ressources Humaines\"}"))
-                .andExpect(status().isCreated()).andExpect(jsonPath("$.email", is("nouveau@amenbank.tn")));
+                .andExpect(status().isCreated()).andExpect(jsonPath("$.email", is("nouveau@demo.test")));
         mvc.perform(get("/api/dashboard").header("Authorization", rh)).andExpect(status().isOk())
                 .andExpect(jsonPath("$.employesActifs", greaterThan(5)));
     }
 
     @Test
     void planningManagerPeutAffecterSonEquipe() throws Exception {
-        String mgr = login("manager.dsi@amenbank.tn");
+        String mgr = login("manager.dsi@demo.test");
         LocalDate lundi = LocalDate.now().plusMonths(9).with(TemporalAdjusters.nextOrSame(DayOfWeek.MONDAY));
         MvcResult me = mvc.perform(get("/api/employes").header("Authorization", mgr)).andExpect(status().isOk()).andReturn();
         long idEquipe = om.readTree(me.getResponse().getContentAsString()).get(0).get("id").asLong();
@@ -111,11 +111,11 @@ class WorkflowTest {
 
     @Test
     void adminNeValidePasLesCongesEtRhNeCreePasdAdmin() throws Exception {
-        String admin = login("admin@amenbank.tn"), rh = login("rh@amenbank.tn");
+        String admin = login("admin@demo.test"), rh = login("rh@demo.test");
         mvc.perform(put("/api/conges/1/approuver").header("Authorization", admin)).andExpect(status().isForbidden());
         mvc.perform(post("/api/jours-feries").header("Authorization", admin).contentType(MediaType.APPLICATION_JSON)
                 .content("{\"date\":\"2030-01-01\",\"libelle\":\"x\"}")).andExpect(status().isForbidden());
-        String body = "{\"matricule\":\"A900\",\"nom\":\"Adm\",\"prenom\":\"Nouveau\",\"email\":\"adm2@amenbank.tn\","
+        String body = "{\"matricule\":\"A900\",\"nom\":\"Adm\",\"prenom\":\"Nouveau\",\"email\":\"adm2@demo.test\","
                 + "\"motDePasse\":\"secret123\",\"role\":\"ADMIN\"}";
         mvc.perform(post("/api/employes").header("Authorization", rh).contentType(MediaType.APPLICATION_JSON).content(body))
                 .andExpect(status().isBadRequest());

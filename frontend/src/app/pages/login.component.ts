@@ -16,9 +16,9 @@ import { errMsg } from '../core/api.service';
       <label>Mot de passe<input name="pwd" type="password" [(ngModel)]="pwd" required autocomplete="current-password"></label>
       <button class="btn primary" [disabled]="busy()">Se connecter</button>
       <details class="demo"><summary>Comptes de démonstration</summary>
-        <p>Mot de passe : <code>Amen&#64;2025</code></p>
+        <p>Mot de passe : <code>amenbank</code></p>
         <ul>
-          @for (c of demo; track c[0]) { <li><a href="#" (click)="$event.preventDefault(); email = c[0]; pwd = 'Amen@2025'">{{ c[0] }}</a> — {{ c[1] }}</li> }
+          @for (c of demo; track c[0]) { <li><a href="#" (click)="$event.preventDefault(); email = c[0]; pwd = 'amenbank'">{{ c[0] }}</a> — {{ c[1] }}</li> }
         </ul>
       </details>
     </form>
@@ -29,7 +29,7 @@ export class LoginComponent {
   private router = inject(Router);
   email = ''; pwd = '';
   erreur = signal(''); busy = signal(false);
-  demo = [['mohamed.jlassi@amenbank.tn', 'Employé'], ['manager.dsi@amenbank.tn', 'Manager'], ['rh@amenbank.tn', 'Ressources Humaines'], ['admin@amenbank.tn', 'Administrateur']];
+  demo = [['mohamed.jlassi@demo.test', 'Employé'], ['manager.dsi@demo.test', 'Manager'], ['rh@demo.test', 'Ressources Humaines'], ['admin@demo.test', 'Administrateur']];
 
   go() {
     this.busy.set(true); this.erreur.set('');

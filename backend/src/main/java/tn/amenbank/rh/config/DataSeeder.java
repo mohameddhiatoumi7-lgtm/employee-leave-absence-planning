@@ -44,14 +44,14 @@ public class DataSeeder implements CommandLineRunner {
         Departement ag = deps.save(Departement.builder().nom("Agence Tunis Centre").build());
         Departement rhDep = deps.save(Departement.builder().nom("Ressources Humaines").build());
 
-        Employe admin = emp("A001", "Ben Salah", "Karim", "admin@amenbank.tn", "Administrateur", Role.ADMIN, rhDep, null);
-        Employe rh = emp("R001", "Trabelsi", "Sonia", "rh@amenbank.tn", "Responsable RH", Role.RH, rhDep, null);
-        Employe m1 = emp("M001", "Mansouri", "Ahmed", "manager.dsi@amenbank.tn", "Chef de service IT", Role.MANAGER, dsi, null);
-        Employe m2 = emp("M002", "Gharbi", "Leila", "manager.agence@amenbank.tn", "Directrice d'agence", Role.MANAGER, ag, null);
-        Employe e1 = emp("E001", "Jlassi", "Mohamed", "mohamed.jlassi@amenbank.tn", "Développeur", Role.EMPLOYE, dsi, m1);
-        Employe e2 = emp("E002", "Ben Ammar", "Ines", "ines.benammar@amenbank.tn", "Analyste", Role.EMPLOYE, dsi, m1);
-        Employe e3 = emp("E003", "Khelifi", "Yassine", "yassine.khelifi@amenbank.tn", "Chargé de clientèle", Role.EMPLOYE, ag, m2);
-        Employe e4 = emp("E004", "Chaabane", "Rim", "rim.chaabane@amenbank.tn", "Caissière", Role.EMPLOYE, ag, m2);
+        Employe admin = emp("A001", "Ben Salah", "Karim", "admin@demo.test", "Administrateur", Role.ADMIN, rhDep, null);
+        Employe rh = emp("R001", "Trabelsi", "Sonia", "rh@demo.test", "Responsable RH", Role.RH, rhDep, null);
+        Employe m1 = emp("M001", "Mansouri", "Ahmed", "manager.dsi@demo.test", "Chef de service IT", Role.MANAGER, dsi, null);
+        Employe m2 = emp("M002", "Gharbi", "Leila", "manager.agence@demo.test", "Directrice d'agence", Role.MANAGER, ag, null);
+        Employe e1 = emp("E001", "Jlassi", "Mohamed", "mohamed.jlassi@demo.test", "Développeur", Role.EMPLOYE, dsi, m1);
+        Employe e2 = emp("E002", "Ben Ammar", "Ines", "ines.benammar@demo.test", "Analyste", Role.EMPLOYE, dsi, m1);
+        Employe e3 = emp("E003", "Khelifi", "Yassine", "yassine.khelifi@demo.test", "Chargé de clientèle", Role.EMPLOYE, ag, m2);
+        Employe e4 = emp("E004", "Chaabane", "Rim", "rim.chaabane@demo.test", "Caissière", Role.EMPLOYE, ag, m2);
         e2.setSoldeConges(18); employes.save(e2);
 
         LocalDate lundi = LocalDate.now().with(java.time.DayOfWeek.MONDAY);
@@ -76,7 +76,7 @@ public class DataSeeder implements CommandLineRunner {
 
     private Employe emp(String mat, String nom, String prenom, String email, String poste, Role role, Departement d, Employe mgr) {
         return employes.save(Employe.builder().matricule(mat).nom(nom).prenom(prenom).email(email).poste(poste)
-                .role(role).departement(d).manager(mgr).motDePasse(encoder.encode("Amen@2025")).build());
+                .role(role).departement(d).manager(mgr).motDePasse(encoder.encode("amenbank")).build());
     }
 
     private void ferie(int y, int m, int d, String l) {
