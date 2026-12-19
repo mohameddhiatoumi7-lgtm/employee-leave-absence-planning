@@ -10,8 +10,8 @@ import { Absence, Employe, TYPES_ABSENCE, TypeAbsence } from '../core/models';
   template: `
   <h1>{{ auth.estManager() ? 'Gestion des absences' : 'Mes absences' }}</h1>
   @if (erreur()) { <div class="alert err">{{ erreur() }}</div> }
-  <div [class.grid2]="auth.estManager()">
-    @if (auth.estManager()) {
+  <div [class.grid2]="auth.peutGerer()">
+    @if (auth.peutGerer()) {
       <form class="card" (ngSubmit)="enregistrer()">
         <h3>Enregistrer une absence</h3>
         <label>Employé
@@ -40,7 +40,7 @@ import { Absence, Employe, TYPES_ABSENCE, TypeAbsence } from '../core/models';
             <td><span class="badge" [class.APPROUVEE]="a.justifiee" [class.REFUSEE]="!a.justifiee">{{ a.justifiee ? 'Oui' : 'Non' }}</span></td>
             <td>{{ a.motif }}</td>
             <td class="actions">
-              @if (auth.estManager()) {
+              @if (auth.peutGerer()) {
                 @if (!a.justifiee) { <button class="btn small" (click)="justifier(a)">Justifier</button> }
                 <button class="btn small danger" (click)="supprimer(a)">Supprimer</button>
               }
@@ -61,7 +61,7 @@ export class AbsencesComponent {
   duree = 8; motif = ''; justifiee = false;
 
   constructor() {
-    if (this.auth.estManager()) this.api.employes().subscribe(l => { this.employes.set(l.filter(e => e.actif)); this.employeId = l[0]?.id ?? null; });
+    if (this.auth.peutGerer()) this.api.employes().subscribe(l => { this.employes.set(l.filter(e => e.actif)); this.employeId = l[0]?.id ?? null; });
     this.charger();
   }
   charger() { (this.auth.estManager() ? this.api.absences() : this.api.mesAbsences()).subscribe(l => this.liste.set(l)); }

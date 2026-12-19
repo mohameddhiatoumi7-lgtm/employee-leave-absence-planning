@@ -23,7 +23,7 @@ import { Employe, PlanningEntry, SHIFTS, Shift } from '../core/models';
           <td>{{ r.nom }}</td>
           @for (j of jours(); track j.date) {
             <td [class.we]="j.we">
-              @if (auth.estManager()) {
+              @if (auth.peutGerer()) {
                 <select [ngModel]="valeur(r.id, j.date)" (ngModelChange)="affecter(r.id, j.date, $event)">
                   <option value="">—</option>
                   @for (s of shifts; track s[0]) { <option [value]="s[0]">{{ s[1] }}</option> }
@@ -61,7 +61,7 @@ export class PlanningComponent {
   });
 
   constructor() {
-    if (this.auth.estManager()) this.api.employes().subscribe(l => this.equipe.set(l.filter(e => e.actif)));
+    if (this.auth.peutGerer()) this.api.employes().subscribe(l => this.equipe.set(l.filter(e => e.actif)));
     this.charger();
   }
 

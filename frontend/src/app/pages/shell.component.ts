@@ -10,7 +10,7 @@ import { AuthService } from '../core/auth.service';
     <nav>
       @if (auth.estManager()) { <a routerLink="/dashboard" routerLinkActive="on">Tableau de bord</a> }
       <a routerLink="/conges" routerLinkActive="on">Mes congés</a>
-      @if (auth.estManager()) { <a routerLink="/validation" routerLinkActive="on">Validation des demandes</a> }
+      @if (auth.peutGerer()) { <a routerLink="/validation" routerLinkActive="on">Validation des demandes</a> }
       <a routerLink="/calendrier" routerLinkActive="on">Calendrier d'équipe</a>
       <a routerLink="/absences" routerLinkActive="on">Absences</a>
       <a routerLink="/planning" routerLinkActive="on">Planning</a>

@@ -80,7 +80,7 @@ public class CongeService {
     public CongeDto annuler(Long id) {
         Employe u = auth.current();
         DemandeConge d = repo.findById(id).orElseThrow(() -> new NotFoundException("Demande introuvable"));
-        boolean rh = u.getRole() == Role.RH || u.getRole() == Role.ADMIN;
+        boolean rh = u.getRole() == Role.RH;
         if (!d.getEmploye().getId().equals(u.getId()) && !rh) throw new BusinessException("Vous ne pouvez annuler que vos propres demandes");
         if (d.getStatut() == StatutConge.REFUSEE || d.getStatut() == StatutConge.ANNULEE)
             throw new BusinessException("Cette demande est déjà clôturée");
@@ -98,9 +98,9 @@ public class CongeService {
     private DemandeConge chargerPourDecision(Long id, Employe validateur) {
         DemandeConge d = repo.findById(id).orElseThrow(() -> new NotFoundException("Demande introuvable"));
         if (d.getStatut() != StatutConge.EN_ATTENTE) throw new BusinessException("Cette demande a déjà été traitée");
-        if (d.getEmploye().getId().equals(validateur.getId()) && validateur.getRole() != Role.ADMIN)
+        if (d.getEmploye().getId().equals(validateur.getId()))
             throw new BusinessException("Vous ne pouvez pas valider votre propre demande");
-        boolean rh = validateur.getRole() == Role.RH || validateur.getRole() == Role.ADMIN;
+        boolean rh = validateur.getRole() == Role.RH;
         Employe mgr = d.getEmploye().getManager();
         if (!rh && (mgr == null || !mgr.getId().equals(validateur.getId())))
             throw new BusinessException("Cette demande n'appartient pas à votre équipe");

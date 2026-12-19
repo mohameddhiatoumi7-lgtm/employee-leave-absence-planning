@@ -7,9 +7,9 @@ import { Employe, EmployeRequest, ROLES } from '../core/models';
 @Component({
   selector: 'app-employes', standalone: true, imports: [FormsModule],
   template: `
-  <h1>{{ auth.estRh() ? 'Gestion des employés' : 'Mon équipe' }}</h1>
+  <h1>{{ auth.peutGererComptes() ? 'Gestion des employés' : 'Mon équipe' }}</h1>
   @if (erreur()) { <div class="alert err">{{ erreur() }}</div> }
-  @if (auth.estRh()) { <p><button class="btn primary" (click)="nouveau()">+ Nouvel employé</button></p> }
+  @if (auth.peutGererComptes()) { <p><button class="btn primary" (click)="nouveau()">+ Nouvel employé</button></p> }
   @if (form(); as f) {
     <form class="card" (ngSubmit)="sauver()">
       <h3>{{ editId ? 'Modifier' : 'Créer' }} un employé</h3>
@@ -21,7 +21,7 @@ import { Employe, EmployeRequest, ROLES } from '../core/models';
         <label>Mot de passe {{ editId ? '(laisser vide = inchangé)' : '' }}<input name="pw" type="password" [(ngModel)]="f.motDePasse" [required]="!editId"></label>
         <label>Poste<input name="po" [(ngModel)]="f.poste"></label>
         <label>Département<input name="dep" [(ngModel)]="f.departement"></label>
-        <label>Rôle<select name="ro" [(ngModel)]="f.role">@for (r of roles; track r) { <option [value]="r">{{ r }}</option> }</select></label>
+        <label>Rôle<select name="ro" [(ngModel)]="f.role">@for (r of rolesAutorises(); track r) { <option [value]="r">{{ r }}</option> }</select></label>
         <label>Manager<select name="mg" [(ngModel)]="f.managerId"><option [ngValue]="null">—</option>
           @for (e of managers(); track e.id) { <option [ngValue]="e.id">{{ e.prenom }} {{ e.nom }}</option> }</select></label>
         <label>Solde congés (j)<input name="so" type="number" step="0.5" min="0" [(ngModel)]="f.soldeConges"></label>
@@ -38,9 +38,9 @@ import { Employe, EmployeRequest, ROLES } from '../core/models';
           <td>{{ e.matricule }}</td><td>{{ e.prenom }} {{ e.nom }}<br><small class="muted">{{ e.email }}</small></td>
           <td>{{ e.poste }}</td><td>{{ e.departement }}</td><td>{{ e.role }}</td><td>{{ e.managerNom }}</td><td>{{ e.soldeConges }}</td>
           <td class="actions">
-            @if (auth.estRh()) {
+            @if (auth.peutGererComptes() && (auth.estAdmin() || e.role !== 'ADMIN')) {
               <button class="btn small" (click)="modifier(e)">Modifier</button>
-              @if (e.actif) { <button class="btn small danger" (click)="desactiver(e)">Désactiver</button> }
+              @if (e.actif && auth.estAdmin()) { <button class="btn small danger" (click)="desactiver(e)">Désactiver</button> }
             }
           </td>
         </tr>
@@ -56,6 +56,7 @@ export class EmployesComponent {
   liste = signal<Employe[]>([]); erreur = signal('');
   form = signal<EmployeRequest | null>(null);
   editId: number | null = null;
+  rolesAutorises = () => this.auth.estAdmin() ? ROLES : ROLES.filter(r => r !== 'ADMIN');
   managers = () => this.liste().filter(e => e.role !== 'EMPLOYE' && e.actif);
 
   constructor() { this.charger(); }

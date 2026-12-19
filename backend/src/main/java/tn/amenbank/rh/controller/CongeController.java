@@ -42,10 +42,10 @@ public class CongeController {
         return Map.of("jours", fin.isBefore(debut) ? 0 : jours.compter(debut, fin));
     }
 
-    @PutMapping("/{id}/approuver") @PreAuthorize("hasAnyRole('MANAGER','RH','ADMIN')")
+    @PutMapping("/{id}/approuver") @PreAuthorize("hasAnyRole('MANAGER','RH')")
     public CongeDto approuver(@PathVariable Long id, @Valid @RequestBody(required = false) DecisionRequest r) { return service.approuver(id, r); }
 
-    @PutMapping("/{id}/refuser") @PreAuthorize("hasAnyRole('MANAGER','RH','ADMIN')")
+    @PutMapping("/{id}/refuser") @PreAuthorize("hasAnyRole('MANAGER','RH')")
     public CongeDto refuser(@PathVariable Long id, @Valid @RequestBody(required = false) DecisionRequest r) { return service.refuser(id, r); }
 
     @PutMapping("/{id}/annuler")

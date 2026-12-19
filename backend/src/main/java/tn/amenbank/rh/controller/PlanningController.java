@@ -22,9 +22,9 @@ public class PlanningController {
         return service.consulter(debut, fin);
     }
 
-    @PostMapping @PreAuthorize("hasAnyRole('MANAGER','RH','ADMIN')")
+    @PostMapping @PreAuthorize("hasAnyRole('MANAGER','RH')")
     public PlanningDto affecter(@Valid @RequestBody PlanningRequest r) { return service.affecter(r); }
 
-    @DeleteMapping("/{id}") @ResponseStatus(HttpStatus.NO_CONTENT) @PreAuthorize("hasAnyRole('MANAGER','RH','ADMIN')")
+    @DeleteMapping("/{id}") @ResponseStatus(HttpStatus.NO_CONTENT) @PreAuthorize("hasAnyRole('MANAGER','RH')")
     public void supprimer(@PathVariable Long id) { service.supprimer(id); }
 }

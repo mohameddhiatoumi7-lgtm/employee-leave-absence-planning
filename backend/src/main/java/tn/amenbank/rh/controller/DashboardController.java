@@ -23,9 +23,9 @@ public class DashboardController {
     @GetMapping("/jours-feries")
     public List<JourFerieDto> feries(@RequestParam int annee) { return feries.lister(annee); }
 
-    @PostMapping("/jours-feries") @ResponseStatus(HttpStatus.CREATED) @PreAuthorize("hasAnyRole('RH','ADMIN')")
+    @PostMapping("/jours-feries") @ResponseStatus(HttpStatus.CREATED) @PreAuthorize("hasRole('RH')")
     public JourFerieDto ajouter(@Valid @RequestBody JourFerieRequest r) { return feries.ajouter(r); }
 
-    @DeleteMapping("/jours-feries/{id}") @ResponseStatus(HttpStatus.NO_CONTENT) @PreAuthorize("hasAnyRole('RH','ADMIN')")
+    @DeleteMapping("/jours-feries/{id}") @ResponseStatus(HttpStatus.NO_CONTENT) @PreAuthorize("hasRole('RH')")
     public void supprimer(@PathVariable Long id) { feries.supprimer(id); }
 }

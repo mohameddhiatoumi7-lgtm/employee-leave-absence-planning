@@ -19,5 +19,6 @@ export const authGuard: CanActivateFn = () => {
   return auth.user() ? true : inject(Router).parseUrl('/login');
 };
 
+export const gererGuard: CanActivateFn = () => inject(AuthService).peutGerer() ? true : inject(Router).parseUrl('/');
 export const managerGuard: CanActivateFn = () => inject(AuthService).estManager() ? true : inject(Router).parseUrl('/');
 export const rhGuard: CanActivateFn = () => inject(AuthService).estRh() ? true : inject(Router).parseUrl('/');

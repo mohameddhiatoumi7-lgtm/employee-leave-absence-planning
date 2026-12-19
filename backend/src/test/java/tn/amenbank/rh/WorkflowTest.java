@@ -108,4 +108,19 @@ class WorkflowTest {
                 .content("{\"employeId\":" + idEquipe + ",\"date\":\"" + lundi + "\",\"shift\":\"MATIN\"}"))
                 .andExpect(status().isOk()).andExpect(jsonPath("$.heureDebut", is("08:00")));
     }
+
+    @Test
+    void adminNeValidePasLesCongesEtRhNeCreePasdAdmin() throws Exception {
+        String admin = login("admin@amenbank.tn"), rh = login("rh@amenbank.tn");
+        mvc.perform(put("/api/conges/1/approuver").header("Authorization", admin)).andExpect(status().isForbidden());
+        mvc.perform(post("/api/jours-feries").header("Authorization", admin).contentType(MediaType.APPLICATION_JSON)
+                .content("{\"date\":\"2030-01-01\",\"libelle\":\"x\"}")).andExpect(status().isForbidden());
+        String body = "{\"matricule\":\"A900\",\"nom\":\"Adm\",\"prenom\":\"Nouveau\",\"email\":\"adm2@amenbank.tn\","
+                + "\"motDePasse\":\"secret123\",\"role\":\"ADMIN\"}";
+        mvc.perform(post("/api/employes").header("Authorization", rh).contentType(MediaType.APPLICATION_JSON).content(body))
+                .andExpect(status().isBadRequest());
+        mvc.perform(post("/api/employes").header("Authorization", admin).contentType(MediaType.APPLICATION_JSON).content(body))
+                .andExpect(status().isCreated());
+        mvc.perform(delete("/api/employes/5").header("Authorization", rh)).andExpect(status().isForbidden());
+    }
 }

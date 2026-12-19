@@ -23,6 +23,6 @@ public class EmployeController {
     @PutMapping("/{id}") @PreAuthorize("hasAnyRole('RH','ADMIN')")
     public EmployeDto modifier(@PathVariable Long id, @Valid @RequestBody EmployeRequest r) { return service.modifier(id, r); }
 
-    @DeleteMapping("/{id}") @ResponseStatus(HttpStatus.NO_CONTENT) @PreAuthorize("hasAnyRole('RH','ADMIN')")
+    @DeleteMapping("/{id}") @ResponseStatus(HttpStatus.NO_CONTENT) @PreAuthorize("hasRole('ADMIN')")
     public void desactiver(@PathVariable Long id) { service.desactiver(id); }
 }

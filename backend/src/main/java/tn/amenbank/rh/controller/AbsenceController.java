@@ -20,12 +20,12 @@ public class AbsenceController {
     @GetMapping @PreAuthorize("hasAnyRole('MANAGER','RH','ADMIN')")
     public List<AbsenceDto> visibles() { return service.visibles(); }
 
-    @PostMapping @ResponseStatus(HttpStatus.CREATED) @PreAuthorize("hasAnyRole('MANAGER','RH','ADMIN')")
+    @PostMapping @ResponseStatus(HttpStatus.CREATED) @PreAuthorize("hasAnyRole('MANAGER','RH')")
     public AbsenceDto enregistrer(@Valid @RequestBody AbsenceRequest r) { return service.enregistrer(r); }
 
-    @PutMapping("/{id}/justifier") @PreAuthorize("hasAnyRole('MANAGER','RH','ADMIN')")
+    @PutMapping("/{id}/justifier") @PreAuthorize("hasAnyRole('MANAGER','RH')")
     public AbsenceDto justifier(@PathVariable Long id) { return service.justifier(id); }
 
-    @DeleteMapping("/{id}") @ResponseStatus(HttpStatus.NO_CONTENT) @PreAuthorize("hasAnyRole('MANAGER','RH','ADMIN')")
+    @DeleteMapping("/{id}") @ResponseStatus(HttpStatus.NO_CONTENT) @PreAuthorize("hasAnyRole('MANAGER','RH')")
     public void supprimer(@PathVariable Long id) { service.supprimer(id); }
 }

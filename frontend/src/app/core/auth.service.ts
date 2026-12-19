@@ -16,7 +16,13 @@ export class AuthService {
   readonly user = computed<Employe | null>(() => this.session()?.employe ?? null);
   readonly token = computed(() => this.session()?.token ?? null);
   readonly estManager = computed(() => ['MANAGER', 'RH', 'ADMIN'].includes(this.user()?.role ?? ''));
-  readonly estRh = computed(() => ['RH', 'ADMIN'].includes(this.user()?.role ?? ''));
+  /** Ressources humaines (métier) : valide, saisit les absences, gère les jours fériés. */
+  readonly estRh = computed(() => this.user()?.role === 'RH');
+  /** Administrateur (technique) : comptes et rôles, désactivation. */
+  readonly estAdmin = computed(() => this.user()?.role === 'ADMIN');
+  readonly peutGererComptes = computed(() => this.estRh() || this.estAdmin());
+  /** Manager ou RH : valider, saisir absences, planifier. */
+  readonly peutGerer = computed(() => ['MANAGER', 'RH'].includes(this.user()?.role ?? ''));
 
   login(email: string, motDePasse: string) {
     return this.http.post<LoginResponse>(`${API}/auth/login`, { email, motDePasse }).pipe(tap(s => {
