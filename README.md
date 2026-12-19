@@ -65,16 +65,7 @@ npm start
 
 Ouvrir http://localhost:4200.
 
-### Comptes de démonstration
 
-Mot de passe commun : `amenbank`
-
-| Identifiant | Profil |
-|---|---|
-| `employe1@demo.test` | Employé |
-| `manager1@demo.test` | Manager |
-| `rh@demo.test` | Ressources humaines |
-| `admin@demo.test` | Administrateur |
 
 ### Parcours suggéré
 
