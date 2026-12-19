@@ -3,9 +3,7 @@
 Application web de gestion des ressources humaines : inscription et connexion, demandes et validation de congés,
 suivi des absences, plannings hebdomadaires d'équipe, calendrier partagé et tableau de bord.
 
-> Projet local. Aucune donnée d'employé n'est fournie : chacun crée son compte et l'application se remplit au fil de l'usage.
 
-## Stack
 
 - **Backend** : Spring Boot 3.3, Java 21, Spring Security (JWT), Spring Data JPA, base H2 en mémoire
 - **Frontend** : Angular 18 (composants standalone, signals, chargement différé des pages)
