@@ -171,7 +171,7 @@ Mot de passe commun : `Amen@2025`
 
 ```bash
 cd backend && mvn test          # tests d'intégration (auth, droits RH/ADMIN, cycle congé, solde, planning)
-cd frontend && npx ng build     # compilation de production
+cd frontend && npx ng build     # vérifie que le front compile
 ```
 
 ## Sécurité (en local)
