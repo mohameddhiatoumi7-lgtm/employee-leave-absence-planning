@@ -31,6 +31,7 @@ export interface Dashboard {
   soldeMoyen: number; congesParType: Record<string, number>; prochainsConges: Conge[];
 }
 export interface LoginResponse { token: string; employe: Employe; }
+export interface RegisterRequest { nom: string; prenom: string; email: string; motDePasse: string; poste?: string; departement?: string; }
 
 export const TYPES_CONGE: Record<TypeConge, string> = {
   ANNUEL: 'Congé annuel', MALADIE: 'Congé maladie', MATERNITE: 'Congé maternité', PATERNITE: 'Congé paternité',

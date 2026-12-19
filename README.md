@@ -1,9 +1,9 @@
 # Gestion des congés, absences et plannings
 
-Application web de gestion des ressources humaines : demandes et validation de congés, suivi des absences,
-plannings hebdomadaires d'équipe, calendrier partagé et tableau de bord.
+Application web de gestion des ressources humaines : inscription et connexion, demandes et validation de congés,
+suivi des absences, plannings hebdomadaires d'équipe, calendrier partagé et tableau de bord.
 
-> Projet local, conçu comme démonstration fonctionnelle. Les données sont fictives.
+> Projet local. Aucune donnée d'employé n'est fournie : chacun crée son compte et l'application se remplit au fil de l'usage.
 
 ## Stack
 
@@ -11,6 +11,8 @@ plannings hebdomadaires d'équipe, calendrier partagé et tableau de bord.
 - **Frontend** : Angular 18 (composants standalone, signals, chargement différé des pages)
 
 ## Fonctionnalités
+
+**Compte** : inscription en libre-service, connexion sécurisée (mot de passe haché, jeton JWT valable 24 h).
 
 **Congés** : demande avec calcul automatique des jours ouvrés (week-ends et jours fériés exclus),
 contrôle du solde et des chevauchements, validation par le manager ou la RH avec commentaire, annulation avec restitution du solde.
@@ -25,9 +27,9 @@ gestion des employés et des jours fériés.
 
 ## Aperçu
 
-| Connexion | Demande de congé | Validation manager |
+| Inscription | Demande de congé | Validation manager |
 |---|---|---|
-| ![connexion](docs/screenshots/01-login.png) | ![congés](docs/screenshots/02-mes-conges.png) | ![validation](docs/screenshots/03-validation.png) |
+| ![inscription](docs/screenshots/00-inscription.png) | ![congés](docs/screenshots/02-mes-conges.png) | ![validation](docs/screenshots/03-validation.png) |
 
 | Planning manager | Tableau de bord RH | Calendrier d'équipe |
 |---|---|---|
@@ -35,12 +37,12 @@ gestion des employés et des jours fériés.
 
 ## Rôles
 
-| Rôle | Périmètre principal |
-|---|---|
-| **Employé** | Ses congés, ses absences, son planning |
-| **Manager** | Validation et planning de son équipe directe |
-| **RH** | Validation de tous les congés, absences, plannings, employés, jours fériés |
-| **Administrateur** | Comptes, rôles et désactivations ; aucune validation métier |
+| Rôle | Périmètre principal | Comment on l'obtient |
+|---|---|---|
+| **Employé** | Ses congés, ses absences, son planning | Par défaut à l'inscription |
+| **Manager** | Validation et planning de son équipe directe | Attribué par un administrateur ou la RH |
+| **RH** | Validation de tous les congés, absences, plannings, employés, jours fériés | Attribué par un administrateur |
+| **Administrateur** | Comptes, rôles et désactivations ; aucune validation métier | Premier compte inscrit sur une base vierge, puis attribué par un administrateur |
 
 La séparation RH / administrateur, la matrice complète des droits et les choix de modélisation sont détaillés dans [docs/CONCEPTION.md](docs/CONCEPTION.md).
 
@@ -63,25 +65,18 @@ npm install
 npm start
 ```
 
-Ouvrir http://localhost:4200.
+Ouvrir http://localhost:4200, puis cliquer sur **Créer un compte**.
 
-### Comptes de démonstration
+### Premier démarrage : mise en place de l'organisation
 
-Mot de passe commun : `amenbank`
+Comme il n'existe aucun compte par défaut, le flux est le suivant :
 
-| Identifiant | Profil |
-|---|---|
-| `employe1@demo.test` | Employé |
-| `manager1@demo.test` | Manager |
-| `rh@demo.test` | Ressources humaines |
-| `admin@demo.test` | Administrateur |
+1. **Le premier compte inscrit devient administrateur.** Il sert à mettre en place l'organisation.
+2. Les autres personnes s'inscrivent elles-mêmes et deviennent employés, sans manager.
+3. L'administrateur (ou la RH) ouvre **Employés → Modifier** pour attribuer un rôle (RH, manager) et un manager à chaque employé.
+4. Les managers peuvent alors valider les demandes de leur équipe, et la RH saisit les jours fériés et les absences.
 
-### Parcours suggéré
-
-1. Connexion employé : créer une demande de congé et vérifier le nombre de jours ouvrés affiché.
-2. Connexion manager : valider la demande depuis « Validation des demandes ».
-3. Connexion employé : constater le statut mis à jour et le solde débité.
-4. Connexion RH : consulter le tableau de bord et le calendrier d'équipe.
+Les données sont recréées à chaque redémarrage du backend (base H2 en mémoire) : chaque lancement repart d'une base vierge, avec seulement les jours fériés tunisiens chargés.
 
 ## Structure du dépôt
 
@@ -94,11 +89,12 @@ docs/        Captures d'écran et conception détaillée
 ## Tests
 
 ```bash
-cd backend && mvn test      # tests d'intégration : authentification, droits, cycle de congé, solde, planning
+cd backend && mvn test      # tests d'intégration : inscription, connexion, droits, cycle de congé, solde, planning
 cd frontend && npx ng build # vérification de compilation
 ```
 
-## Notes
+## Limites connues
 
-- Les données sont recréées à chaque démarrage du backend (base H2 en mémoire).
-- Le mot de passe de démonstration est volontairement simple : il ne doit pas être réutilisé hors de ce projet.
+- Base de données en mémoire : pas de persistance entre deux redémarrages.
+- Pas d'envoi d'emails ni de réinitialisation de mot de passe.
+- Une seule instance, pas de gestion multi-agences au-delà du champ département.

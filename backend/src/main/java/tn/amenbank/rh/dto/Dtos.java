@@ -13,6 +13,11 @@ public final class Dtos {
     public record LoginRequest(@NotBlank String email, @NotBlank String motDePasse) {}
     public record LoginResponse(String token, EmployeDto employe) {}
 
+    public record RegisterRequest(@NotBlank @Size(max = 100) String nom, @NotBlank @Size(max = 100) String prenom,
+                                  @Email @NotBlank String email,
+                                  @NotBlank @Size(min = 8, message = "8 caractères minimum") String motDePasse,
+                                  @Size(max = 100) String poste, @Size(max = 100) String departement) {}
+
     public record EmployeDto(Long id, String matricule, String nom, String prenom, String email, String poste,
                              Role role, String departement, Long managerId, String managerNom,
                              double soldeConges, boolean actif) {

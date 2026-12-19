@@ -57,3 +57,11 @@ Cette séparation applique le moindre privilège : celui qui administre les acc�
 | GET / POST / DELETE | `/jours-feries` | lecture : connecté ; écriture : RH |
 
 Erreurs : JSON `{ "message": "…" }` avec codes 400, 401, 403, 404.
+
+## Inscription et premier administrateur
+
+- L'inscription (`POST /api/auth/register`) crée toujours un compte **EMPLOYE**, sans manager, avec un solde de 30 jours.
+- Sur une base vierge (aucun ADMIN), le **premier compte inscrit** reçoit le rôle **ADMIN**. C'est le seul moyen d'amorcer
+  l'organisation sans compte pré-enregistré : l'administrateur attribue ensuite les rôles RH et les managers.
+- Aucun compte de démonstration n'est créé. Seuls les jours fériés tunisiens fixes sont chargés au démarrage (`app.seed-jours-feries`).
+- Le mot de passe doit comporter au moins 8 caractères.

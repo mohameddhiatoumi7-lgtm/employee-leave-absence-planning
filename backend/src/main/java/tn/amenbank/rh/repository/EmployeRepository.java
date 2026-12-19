@@ -9,5 +9,6 @@ public interface EmployeRepository extends JpaRepository<Employe, Long> {
     Optional<Employe> findByEmail(String email);
     boolean existsByEmail(String email);
     boolean existsByMatricule(String matricule);
+    boolean existsByRole(tn.amenbank.rh.model.Role role);
     List<Employe> findByManagerId(Long managerId);
 }

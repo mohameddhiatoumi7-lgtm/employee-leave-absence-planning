@@ -1,11 +1,11 @@
 import { Component, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { Router } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
 import { AuthService } from '../core/auth.service';
 import { errMsg } from '../core/api.service';
 
 @Component({
-  selector: 'app-login', standalone: true, imports: [FormsModule],
+  selector: 'app-login', standalone: true, imports: [FormsModule, RouterLink],
   template: `
   <div class="login-wrap">
     <form class="card login" (ngSubmit)="go()">
@@ -15,12 +15,7 @@ import { errMsg } from '../core/api.service';
       <label>Email<input name="email" type="email" [(ngModel)]="email" required autocomplete="username"></label>
       <label>Mot de passe<input name="pwd" type="password" [(ngModel)]="pwd" required autocomplete="current-password"></label>
       <button class="btn primary" [disabled]="busy()">Se connecter</button>
-      <details class="demo"><summary>Comptes de démonstration</summary>
-        <p>Mot de passe : <code>amenbank</code></p>
-        <ul>
-          @for (c of demo; track c[0]) { <li><a href="#" (click)="$event.preventDefault(); email = c[0]; pwd = 'amenbank'">{{ c[0] }}</a> — {{ c[1] }}</li> }
-        </ul>
-      </details>
+      <p class="switch">Pas encore de compte ? <a routerLink="/inscription">Créer un compte</a></p>
     </form>
   </div>`
 })
@@ -29,7 +24,6 @@ export class LoginComponent {
   private router = inject(Router);
   email = ''; pwd = '';
   erreur = signal(''); busy = signal(false);
-  demo = [['mohamed.jlassi@demo.test', 'Employé'], ['manager.dsi@demo.test', 'Manager'], ['rh@demo.test', 'Ressources Humaines'], ['admin@demo.test', 'Administrateur']];
 
   go() {
     this.busy.set(true); this.erreur.set('');

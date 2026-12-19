@@ -32,7 +32,7 @@ public class EmployeService {
     public EmployeDto creer(EmployeRequest r) {
         if (repo.existsByEmail(r.email().toLowerCase())) throw new BusinessException("Email déjà utilisé");
         if (repo.existsByMatricule(r.matricule())) throw new BusinessException("Matricule déjà utilisé");
-        if (r.motDePasse() == null || r.motDePasse().length() < 6) throw new BusinessException("Mot de passe requis (6 caractères minimum)");
+        if (r.motDePasse() == null || r.motDePasse().length() < 8) throw new BusinessException("Mot de passe requis (8 caractères minimum)");
         verifierDroitsSurRole(r.role(), null);
         Employe e = new Employe();
         appliquer(e, r);

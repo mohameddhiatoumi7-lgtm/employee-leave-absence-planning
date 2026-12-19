@@ -43,3 +43,7 @@ table { width:100%; border-collapse:collapse; th { text-align:left; font-size:12
 .plan { td { min-width:120px; &.we { background:#fafbfa; } } select { width:100%; font-size:12px; padding:5px; } }
 .shift { font-size:12px; padding:3px 8px; border-radius:4px; background:#e8f1ec; &.REPOS { background:#eee; color:#777; } &.TELETRAVAIL { background:#e3ecfa; } }
 @media (max-width:900px) { .grid2, .row3 { grid-template-columns:1fr; } .side { width:200px; } .main { padding:16px; } }
+.login-wrap { padding:24px 0; }
+.login.wide { width:520px; max-width:92vw; }
+.switch { font-size:13px; text-align:center; margin:14px 0 0; color:var(--muted); }
+.hint { font-size:12px; margin:0 0 14px; }

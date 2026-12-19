@@ -20,4 +20,4 @@ app:
     expiration-ms: 86400000
   cors:
     allowed-origins: ${CORS_ORIGINS:http://localhost:4200}
-  seed-demo-data: true
+  seed-jours-feries: true

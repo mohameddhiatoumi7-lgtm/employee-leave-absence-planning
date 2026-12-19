@@ -3,6 +3,7 @@ import { authGuard, gererGuard, managerGuard, rhGuard } from './core/http';
 
 export const routes: Routes = [
   { path: 'login', loadComponent: () => import('./pages/login.component').then(m => m.LoginComponent) },
+  { path: 'inscription', loadComponent: () => import('./pages/register.component').then(m => m.RegisterComponent) },
   {
     path: '', canActivate: [authGuard],
     loadComponent: () => import('./pages/shell.component').then(m => m.ShellComponent),
